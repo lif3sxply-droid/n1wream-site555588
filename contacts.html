@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#111111"><title>n1wream // CONTACTS</title><link rel="stylesheet" href="style.css"><script type="module" src="script.js"></script></head><body><div class="site-shell"><header data-site-header></header><main>
+<div class="page-heading"><h1>CONTACT / NETWORK</h1><span class="kicker">LINK DIRECTORY</span></div><p class="meta">Official destinations and platforms. Links are intentionally blank until verified.</p><div id="contact-list" class="social-grid"></div>
+</main><footer class="site-footer" data-site-footer></footer></div>
+<script type="module">
+import { socials } from "./data/socials.js";
+const host=document.querySelector("#contact-list");
+host.innerHTML=Object.entries(socials).map(([key,item])=>`<section class="item-card contact-card"><div class="small-label">NETWORK NODE / ${key.toUpperCase()}</div><div class="big">${item.label||key.toUpperCase()}</div>${item.url?`<a class="button-link" href="${item.url}" target="_blank" rel="noopener noreferrer">OPEN PROFILE ↗</a>`:'<span class="missing">[ URL NOT CONFIGURED ]</span>'}</section>`).join("");
+</script></body></html>

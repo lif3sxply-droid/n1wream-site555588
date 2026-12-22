@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#111111"><title>n1wream // MUSIC</title><link rel="stylesheet" href="style.css"><script type="module" src="script.js"></script><script type="module" src="data/releases.js"></script></head><body><div class="site-shell"><header data-site-header></header><main>
+<div class="page-heading"><h1>MUSIC ARCHIVE</h1><span class="kicker">DATABASE / AUDIO</span></div>
+<p class="meta">A catalogue of releases and selected audio work.</p><div id="release-list" class="release-grid"></div>
+<noscript><p class="notice">Enable JavaScript to display the release catalogue.</p></noscript>
+</main><footer class="site-footer" data-site-footer></footer></div>
+<script type="module">
+import { releases } from "./data/releases.js";
+const host=document.querySelector("#release-list");
+if(!releases.length){host.innerHTML='<div class="notice" style="grid-column:1/-1">No releases entered yet. Add verified entries to <code>data/releases.js</code>.</div>';}
+else host.innerHTML=releases.map(r=>`<article class="item-card">${r.cover?`<img src="${r.cover}" alt="${r.title} cover" loading="lazy">`:'<div class="placeholder"><strong>COVER PLACEHOLDER</strong>Artwork not added</div>'}<h3>${r.title}</h3><p>${r.date||"Release date not specified"}</p>${r.description?`<p>${r.description}</p>`:""}<div class="link-row">${Object.entries(r.links||{}).filter(([,u])=>u).map(([k,u])=>`<a class="button-link" href="${u}" target="_blank" rel="noopener noreferrer">${k.toUpperCase()}</a>`).join("")}</div></article>`).join("");
+</script></body></html>

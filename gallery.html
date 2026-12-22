@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#111111"><title>n1wream // GALLERY</title><link rel="stylesheet" href="style.css"><script type="module" src="script.js"></script></head><body><div class="site-shell"><header data-site-header></header><main>
+<div class="page-heading"><h1>IMAGE GALLERY</h1><span class="kicker">VISUAL ARCHIVE / JPG</span></div><p class="meta">Select an image to open the full-size view.</p><div id="gallery-list" class="gallery-grid"></div>
+</main><footer class="site-footer" data-site-footer></footer></div>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer"><button class="lightbox-close" type="button">[ CLOSE ✕ ]</button><img alt="" src=""><div class="lightbox-caption"></div></div>
+<script type="module">
+import { gallery } from "./data/gallery.js";
+const host=document.querySelector("#gallery-list"),box=document.querySelector("#lightbox"),image=box.querySelector("img"),caption=box.querySelector(".lightbox-caption"),close=box.querySelector(".lightbox-close");
+if(!gallery.length){host.innerHTML='<div class="notice" style="grid-column:1/-1">Gallery is waiting for photographs. Add confirmed artist images to <code>assets/images/</code> and list them in <code>data/gallery.js</code>.</div>';}
+else host.innerHTML=gallery.map((g,i)=>`<button class="gallery-tile" type="button" data-index="${i}"><img src="${g.src}" alt="${g.alt||"Gallery image"}" loading="lazy"><span>${g.caption||`IMAGE ${String(i+1).padStart(2,"0")}`}</span></button>`).join("");
+function hide(){box.classList.remove("open");image.src="";document.body.style.overflow="";}
+host.addEventListener("click",e=>{const tile=e.target.closest(".gallery-tile");if(!tile)return;const item=gallery[Number(tile.dataset.index)];image.src=item.src;image.alt=item.alt||"";caption.textContent=item.caption||"";box.classList.add("open");document.body.style.overflow="hidden";close.focus();});
+close.addEventListener("click",hide);box.addEventListener("click",e=>{if(e.target===box)hide();});document.addEventListener("keydown",e=>{if(e.key==="Escape"&&box.classList.contains("open"))hide();});
+</script></body></html>

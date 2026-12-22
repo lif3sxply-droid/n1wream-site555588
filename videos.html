@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#111111"><title>n1wream // VIDEOS</title><link rel="stylesheet" href="style.css"><script type="module" src="script.js"></script></head><body><div class="site-shell"><header data-site-header></header><main>
+<div class="page-heading"><h1>VIDEO ARCHIVE</h1><span class="kicker">MEDIA / TRANSMISSION</span></div><p class="meta">Video previews load only after interaction.</p><div id="video-list" class="video-grid"></div>
+</main><footer class="site-footer" data-site-footer></footer></div>
+<script type="module">
+import { videos } from "./data/videos.js";
+const host=document.querySelector("#video-list");
+if(!videos.length){host.innerHTML='<div class="notice" style="grid-column:1/-1">No verified videos added. Add a real YouTube ID in <code>data/videos.js</code>; no sample IDs are used.</div>';}
+else host.innerHTML=videos.map((v,i)=>`<article class="item-card"><div class="video-holder" data-video="${v.youtubeId||""}">${v.youtubeId?`<button class="video-thumb" type="button" aria-label="Play ${v.title}"><img src="https://img.youtube.com/vi/${v.youtubeId}/hqdefault.jpg" alt="${v.title} thumbnail" loading="lazy"><span class="play">▶</span></button>`:'<div class="placeholder">VIDEO ID NOT SET</div>'}</div><h3>${v.title}</h3>${v.description?`<p>${v.description}</p>`:""}</article>`).join("");
+host.addEventListener("click",e=>{const btn=e.target.closest(".video-thumb");if(!btn)return;const holder=btn.closest(".video-holder"),id=holder.dataset.video;if(!/^[a-zA-Z0-9_-]{11}$/.test(id))return;const frame=document.createElement("iframe");frame.className="video-frame";frame.src=`https://www.youtube-nocookie.com/embed/${id}?autoplay=1`;frame.title="YouTube video player";frame.allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";frame.allowFullscreen=true;holder.replaceChildren(frame);});
+</script></body></html>
