@@ -1,8 +1,0 @@
-services:
-  - type: web
-    name: n1wream-dreamcore
-    runtime: static
-    buildCommand: ""
-    staticPublishPath: .
-    previews:
-      generation: automatic
